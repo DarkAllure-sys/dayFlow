@@ -28,7 +28,7 @@
 * **Multimedia & Accessibility:** Web Audio API (multi-tone alarm synthesizer), Web Speech API (`SpeechSynthesis` voice alerts), HTML5 Canvas (client-side avatar image cropping/compression).
 * **Emerging Technologies Integrated:**
   1. **Progressive Web App (PWA) & Web Notifications API:** `manifest.json`, offline-first Service Worker (`sw.js`), standalone app install prompt (`beforeinstallprompt`), and OS-level push alerts (`Notification` API).
-  2. **AI Smart Productivity Assistant (Generative AI):** Dual-mode AI planner (`#modal-ai-assistant`) supporting **Google Gemini API (`gemini-2.5-flash`)** live generation as well as a built-in **Smart Local Heuristic AI Planner** (works offline without an API key) to break down goals into Morning/Afternoon/Evening routine tasks or structured study notes.
+  2. **AI Smart Productivity Assistant (Generative AI):** Dual-mode AI planner (`#modal-ai-assistant`) supporting **Google Gemini API (`gemini-3.5-flash-lite`)** live generation as well as a built-in **Smart Local Heuristic AI Planner** (works offline without an API key) to break down goals into Morning/Afternoon/Evening routine tasks or structured study notes.
 
 ---
 

@@ -2365,6 +2365,7 @@ async function callGeminiRestApi(apiKey, promptText, mode) {
 }
 
 async function getAvailableGeminiModels(apiKey) {
+  // The live integration uses Gemini 3.5 Flash Lite exclusively.
   try {
     const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
       headers: { 'x-goog-api-key': apiKey }
@@ -2373,39 +2374,17 @@ async function getAvailableGeminiModels(apiKey) {
       const data = await res.json();
       const usable = (data.models || [])
         .filter(model => (model.supportedGenerationMethods || []).includes('generateContent'))
-        .map(model => model.name)
-        .filter(name => /gemini/i.test(name));
+        .map(model => model.name);
 
-      const preferred = [
-        'models/gemini-2.5-flash-lite',
-        'models/gemini-2.5-flash',
-        'models/gemini-2.0-flash-lite',
-        'models/gemini-2.0-flash'
-      ];
-
-      const ordered = [];
-      preferred.forEach(name => {
-        if (usable.includes(name)) ordered.push(name);
-      });
-      usable.forEach(name => {
-        if (!ordered.includes(name) && /flash/i.test(name)) ordered.push(name);
-      });
-      usable.forEach(name => {
-        if (!ordered.includes(name)) ordered.push(name);
-      });
-
-      if (ordered.length) return ordered;
+      if (usable.includes('models/gemini-3.5-flash-lite')) {
+        return ['models/gemini-3.5-flash-lite'];
+      }
     }
   } catch (err) {
-    // Fall back to known model candidates below.
+    // Still try the requested model directly below.
   }
 
-  return [
-    'models/gemini-2.5-flash-lite',
-    'models/gemini-2.5-flash',
-    'models/gemini-2.0-flash-lite',
-    'models/gemini-2.0-flash'
-  ];
+  return ['models/gemini-3.5-flash-lite'];
 }
 
 function buildSmartHeuristicPlan(goal, mode) {
