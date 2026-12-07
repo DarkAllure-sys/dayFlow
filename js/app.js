@@ -2310,7 +2310,7 @@ async function runAiAssistantGeneration() {
       const liveResult = await callGeminiRestApi(apiKey, promptText, aiAssistantMode);
       if (liveResult) {
         lastAiGeneratedPayload = liveResult;
-        renderAiPreview(liveResult, '✨ Gemini 2.5 Flash Live Response');
+        renderAiPreview(liveResult, '✨ Gemini Live Response');
         btn.disabled = false;
         label.textContent = origLabel;
         return;
@@ -2335,19 +2335,77 @@ async function callGeminiRestApi(apiKey, promptText, mode) {
     ? 'Return ONLY valid JSON: {"type":"tasks","items":[{"title":"...","time":"HH:MM","routine":"Morning|Afternoon|Evening","notes":"..."}]} with 3 to 4 actionable tasks.'
     : 'Return ONLY valid JSON: {"type":"note","title":"...","folder":"Study","body":"..."} with a concise structured study note.';
 
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: `${sysInstruction}\n\nUser goal: ${promptText}` }] }]
-    })
-  });
-  if (!res.ok) return null;
-  const data = await res.json();
-  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const cleaned = rawText.replace(/```json|```/gi, '').trim();
-  const parsed = JSON.parse(cleaned);
-  return parsed && parsed.type ? parsed : null;
+  const modelNames = await getAvailableGeminiModels(apiKey);
+
+  for (const modelName of modelNames) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `${sysInstruction}\n\nUser goal: ${promptText}` }] }]
+        })
+      });
+      if (!res.ok) continue;
+
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const cleaned = rawText.replace(/```json|```/gi, '').trim();
+      const parsed = JSON.parse(cleaned);
+      if (parsed && parsed.type) return parsed;
+    } catch (err) {
+      // Try the next available model.
+    }
+  }
+
+  return null;
+}
+
+async function getAvailableGeminiModels(apiKey) {
+  try {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+      headers: { 'x-goog-api-key': apiKey }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const usable = (data.models || [])
+        .filter(model => (model.supportedGenerationMethods || []).includes('generateContent'))
+        .map(model => model.name)
+        .filter(name => /gemini/i.test(name));
+
+      const preferred = [
+        'models/gemini-2.5-flash-lite',
+        'models/gemini-2.5-flash',
+        'models/gemini-2.0-flash-lite',
+        'models/gemini-2.0-flash'
+      ];
+
+      const ordered = [];
+      preferred.forEach(name => {
+        if (usable.includes(name)) ordered.push(name);
+      });
+      usable.forEach(name => {
+        if (!ordered.includes(name) && /flash/i.test(name)) ordered.push(name);
+      });
+      usable.forEach(name => {
+        if (!ordered.includes(name)) ordered.push(name);
+      });
+
+      if (ordered.length) return ordered;
+    }
+  } catch (err) {
+    // Fall back to known model candidates below.
+  }
+
+  return [
+    'models/gemini-2.5-flash-lite',
+    'models/gemini-2.5-flash',
+    'models/gemini-2.0-flash-lite',
+    'models/gemini-2.0-flash'
+  ];
 }
 
 function buildSmartHeuristicPlan(goal, mode) {
