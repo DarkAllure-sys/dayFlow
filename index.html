@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DayFlow — Your Day, Simplified</title>
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+            },
+            slateDark: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slateDark-900 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-200">
+
+  <!-- ==================== 1. PUBLIC HOME / LANDING PAGE ==================== -->
+  <section id="screen-welcome" class="min-h-screen flex flex-col justify-between bg-gradient-to-b from-blue-50/90 via-white to-slate-50 dark:from-slateDark-900 dark:via-slateDark-900 dark:to-slateDark-800">
+    <!-- Top Navbar -->
+    <header class="w-full max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="#screen-welcome" onclick="showScreen('screen-welcome'); return false;" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-500 shadow-md shadow-blue-500/25 flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">DayFlow</span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-cyan-400">Web App</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#home-features" class="hover:text-blue-600 dark:hover:text-cyan-400 transition">Features</a>
+        <a href="#home-workflow" class="hover:text-blue-600 dark:hover:text-cyan-400 transition">How It Works</a>
+        <a href="#home-conversion" class="hover:text-blue-600 dark:hover:text-cyan-400 transition">Android-to-Web</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="btn-pwa-install-nav" onclick="triggerPwaInstall()" class="hidden px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold hover:bg-emerald-100 transition items-center gap-1.5" title="Install DayFlow as an App">
+          <span>📲</span>
+          <span class="hidden sm:inline">Install App</span>
+        </button>
+        <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-white/90 dark:bg-slateDark-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shadow-xs hover:scale-105 transition" title="Toggle Theme">
+          <span class="theme-icon-label text-xs sm:text-sm font-semibold">🌙 Dark</span>
+        </button>
+        <button onclick="switchAuthMode('login'); showScreen('screen-auth')" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slateDark-800 transition">
+          Sign In
+        </button>
+        <button onclick="switchAuthMode('register'); showScreen('screen-auth')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md shadow-blue-600/20 transition">
+          Get Started
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="w-full max-w-6xl mx-auto px-6 pt-8 pb-14 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-200/80 dark:border-blue-800/70 text-blue-700 dark:text-cyan-400 text-xs font-bold">
+          <span>✨</span>
+          <span>IT 105 Final Project • Responsive Web Conversion</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+          Organize your day, <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">build streaks</span>, and stay in flow.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          DayFlow brings your daily routines, smart alarms, tactile drum focus timer, habit streaks, and organized quick notes together into one distraction-free web workspace.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+          <button onclick="switchAuthMode('register'); showScreen('screen-auth')" class="w-full sm:w-auto py-3.5 px-7 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-blue-600/25 transition">
+            Launch DayFlow Free →
+          </button>
+          <button onclick="quickDemoLogin()" class="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-white dark:bg-slateDark-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm shadow-xs transition">
+            ⚡ Instant Demo Login (Alex)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Morning / Afternoon / Evening Routines</span>
+          <span class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Smart Voice &amp; Snooze Alarms</span>
+          <span class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Recycle Bin Recovery</span>
+        </div>
+      </div>
+
+      <!-- Interactive Live App Preview Card -->
+      <div class="lg:col-span-6">
+        <div class="rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/80 dark:border-slate-700/80 shadow-2xl shadow-blue-950/10 p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/70 pb-3.5">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              <span class="ml-2 text-xs font-bold text-slate-400">DayFlow Dashboard Preview</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 text-[11px] font-bold">🔥 21-Day Best Streak</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-2xl bg-blue-50/80 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/60">
+              <p class="text-[11px] font-semibold text-blue-600 dark:text-cyan-400">Daily Tasks</p>
+              <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">4</p>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400">3 Time Routines</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/50">
+              <p class="text-[11px] font-semibold text-amber-600 dark:text-amber-300">Focus Timer</p>
+              <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">25:00</p>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400">Draggable Drum</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/50">
+              <p class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">Weekly Rate</p>
+              <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">82%</p>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400">+12% vs last wk</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slateDark-900/80 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">✓</span>
+                <div>
+                  <p class="text-sm font-bold text-slate-800 dark:text-slate-100">Review lecture notes</p>
+                  <p class="text-[11px] text-blue-600 dark:text-cyan-400 font-medium">🌅 Morning • 8:30 AM ⏰</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slateDark-800 text-slate-500 border border-slate-200/70 dark:border-slate-700">Done</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slateDark-900/80 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full border-2 border-blue-500"></span>
+                <div>
+                  <p class="text-sm font-bold text-slate-800 dark:text-slate-100">Submit project outline</p>
+                  <p class="text-[11px] text-blue-600 dark:text-cyan-400 font-medium">☀️ Afternoon • 1:00 PM ⏰</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-blue-600 text-white">Upcoming</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Features Grid -->
+    <div id="home-features" class="w-full max-w-6xl mx-auto px-6 py-12 border-t border-slate-200/70 dark:border-slate-800">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-1.5">All-In-One Productivity Suite</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Everything from the Mobile App, Optimized for Web</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-6 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-xs space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-cyan-400 flex items-center justify-center text-xl">📋</div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white">Tasks &amp; Time Routines</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Group tasks into Morning, Afternoon, and Evening routines with smart alarms and custom snooze intervals.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-xs space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-cyan-50 dark:bg-cyan-950/70 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl">⏱️</div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white">Tactile Drum Focus Timer</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Drag or scroll hours, minutes, and seconds smoothly, pick custom alarm chimes, and save quick timer presets.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-xs space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 flex items-center justify-center text-xl">🔥</div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white">Habit Tracker &amp; Streaks</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Track incremental daily targets, visualize overall completion progress, and maintain consecutive day streaks.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-xs space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-300 flex items-center justify-center text-xl">📝</div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white">Folder-Based Quick Notes</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Organize ideas into custom color-coded folders, pin priority notes, and switch between Grid, List, and Card layouts.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-xs space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-xl">📊</div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white">Productivity Summary</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Compare weekly and monthly task completion trends, best-performing days, and active habit consistency.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-xs space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 flex items-center justify-center text-xl">🗑️</div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white">Safe Recycle Bin</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Accidentally deleted a task or note? Restore deleted items in one click or permanently clear them anytime.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works / Conversion Highlights -->
+    <div id="home-workflow" class="w-full max-w-6xl mx-auto px-6 py-10">
+      <div id="home-conversion" class="p-7 sm:p-9 rounded-3xl bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-xl shadow-blue-600/20 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left max-w-xl">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-blue-100">Ready to Plan Your Day?</p>
+          <h3 class="text-2xl sm:text-3xl font-extrabold">Jump right into your workspace</h3>
+          <p class="text-sm text-blue-100">Create a personal account or test all features immediately with the pre-loaded Alex student demo profile.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
+          <button onclick="quickDemoLogin()" class="px-6 py-3.5 rounded-2xl bg-white text-blue-700 hover:bg-blue-50 font-bold text-sm shadow-md transition">
+            Try Demo Account
+          </button>
+          <button onclick="switchAuthMode('register'); showScreen('screen-auth')" class="px-6 py-3.5 rounded-2xl bg-blue-800/60 hover:bg-blue-800 text-white border border-white/25 font-bold text-sm transition">
+            Create Account
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-6xl mx-auto px-6 py-6 border-t border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 dark:text-slate-500">
+      <p>DayFlow — HCI-Centered Personal Routine &amp; Productivity Manager</p>
+      <p>IT 105 Application Development &amp; Emerging Technologies</p>
+    </footer>
+  </section>
+
+  <!-- ==================== 2. LOGIN / REGISTER SCREEN ==================== -->
+  <section id="screen-auth" class="hidden min-h-screen flex flex-col justify-center items-center p-6 bg-slate-50 dark:bg-slateDark-900">
+    <div class="w-full max-w-md bg-white dark:bg-slateDark-800 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-700/70 p-7 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <button onclick="showScreen('screen-welcome')" class="text-sm text-slate-500 hover:text-blue-600 dark:text-slate-400 flex items-center gap-1">
+          ← Back
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-sm">D</div>
+          <span class="font-bold text-slate-900 dark:text-white">DayFlow</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slateDark-900 rounded-xl mb-6">
+        <button id="tab-login-btn" onclick="switchAuthMode('login')" class="py-2 text-sm font-semibold rounded-lg bg-white dark:bg-slateDark-800 text-blue-600 dark:text-cyan-400 shadow-sm transition">
+          Sign In
+        </button>
+        <button id="tab-register-btn" onclick="switchAuthMode('register')" class="py-2 text-sm font-semibold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 transition">
+          Create Account
+        </button>
+      </div>
+
+      <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Email</label>
+          <input type="email" id="login-email" required placeholder="alex@example.com" value="alex@example.com"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Password</label>
+          <div class="relative">
+            <input type="password" id="login-password" required placeholder="••••••••" value="dayflow123"
+              class="w-full pl-4 pr-11 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+            <button type="button" onclick="togglePasswordVisibility('login-password', this)" aria-label="Show password" title="Show password"
+              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 transition">
+              <svg class="eye-open w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <svg class="eye-closed hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p id="auth-error" class="hidden text-xs text-rose-500 font-medium"></p>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">
+          Sign In to DayFlow
+        </button>
+      </form>
+
+      <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Full Name / Display Name</label>
+          <input type="text" id="reg-name" required placeholder="e.g., Angel Cheska"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Email</label>
+          <input type="email" id="reg-email" required placeholder="you@example.com"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Password</label>
+          <div class="relative">
+            <input type="password" id="reg-password" required minlength="4" placeholder="Create a password"
+              class="w-full pl-4 pr-11 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+            <button type="button" onclick="togglePasswordVisibility('reg-password', this)" aria-label="Show password" title="Show password"
+              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 transition">
+              <svg class="eye-open w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <svg class="eye-closed hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Role / Focus</label>
+          <select id="reg-role" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            <option value="Student">Student</option>
+            <option value="Professional">Working Professional</option>
+            <option value="Personal Growth">Personal Routine &amp; Habits</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">
+          Create Account &amp; Start
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MAIN APPLICATION WORKSPACE ==================== -->
+  <div id="screen-app" class="hidden min-h-screen flex flex-col md:flex-row">
+
+    <!-- Collapsible & Scrollable Desktop Sidebar -->
+    <aside id="desktop-sidebar" class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 overflow-y-auto overflow-x-hidden sidebar-scroll bg-white dark:bg-slateDark-800 border-r border-slate-200/80 dark:border-slate-700/70 p-4 justify-between gap-6 z-20 transition-all duration-300">
+      <div class="shrink-0">
+        <!-- Brand Header + Hover-Reveal Collapse/Expand Toggle -->
+        <div id="sidebar-header" class="group/logo relative flex items-center justify-between px-1.5 mb-7">
+          <div id="sidebar-logo-trigger" onclick="if (isSidebarCollapsed) toggleSidebar()" class="flex items-center gap-3 min-w-0 cursor-pointer select-none" title="DayFlow">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white font-bold shadow-md shrink-0 transition-transform group-hover/logo:scale-105">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="sidebar-label truncate">
+              <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white block leading-none">DayFlow</span>
+              <span class="text-[11px] text-slate-400 font-medium">Routine &amp; Productivity</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="toggleSidebar()" id="sidebar-collapse-btn" class="p-2 rounded-xl text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition-all duration-200 shrink-0" title="Collapse Sidebar">
+            <svg id="sidebar-collapse-icon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="space-y-1.5">
+          <!-- Home Overview -->
+          <button onclick="switchTab('home')" data-nav="home" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold transition" title="Home">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span class="sidebar-label truncate">Home</span>
+          </button>
+
+          <!-- Tasks & Routine (with Pending Notification Badge) -->
+          <button onclick="switchTab('tasks')" data-nav="tasks" class="nav-btn relative w-full flex items-center justify-between px-3 py-3 rounded-xl text-sm font-semibold transition" title="Tasks & Routine">
+            <div class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              <span class="sidebar-label truncate">Tasks &amp; Routine</span>
+            </div>
+            <span id="sidebar-task-badge" class="hidden px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-blue-600 text-white shadow-xs">0</span>
+          </button>
+
+          <!-- Focus Timer -->
+          <button onclick="switchTab('timer')" data-nav="timer" class="nav-btn relative w-full flex items-center justify-between px-3 py-3 rounded-xl text-sm font-semibold transition" title="Focus Timer">
+            <div class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span class="sidebar-label truncate">Focus Timer</span>
+            </div>
+            <span id="sidebar-timer-dot" class="hidden w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+          </button>
+
+          <!-- Habit Tracker -->
+          <button onclick="switchTab('habits')" data-nav="habits" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold transition" title="Habit Tracker">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span class="sidebar-label truncate">Habit Tracker</span>
+          </button>
+
+          <!-- Quick Notes -->
+          <button onclick="switchTab('notes')" data-nav="notes" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold transition" title="Quick Notes">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            <span class="sidebar-label truncate">Quick Notes</span>
+          </button>
+
+          <!-- Summary -->
+          <button onclick="switchTab('summary')" data-nav="summary" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold transition" title="Summary">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span class="sidebar-label truncate">Summary</span>
+          </button>
+
+          <!-- Recycle Bin (Recently Deleted) -->
+          <button onclick="switchTab('bin')" data-nav="bin" class="nav-btn relative w-full flex items-center justify-between px-3 py-3 rounded-xl text-sm font-semibold transition" title="Recycle Bin">
+            <div class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <span class="sidebar-label truncate">Recycle Bin</span>
+            </div>
+            <span id="sidebar-bin-badge" class="hidden px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">0</span>
+          </button>
+
+          <!-- Profile & Settings -->
+          <button onclick="switchTab('profile')" data-nav="profile" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold transition" title="Profile & Settings">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span class="sidebar-label truncate">Profile &amp; Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar User Card & Live Clock -->
+      <div class="space-y-3 shrink-0 pt-2">
+        <div id="sidebar-clock-card" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="sidebar-label text-[11px] uppercase tracking-wider font-semibold text-slate-400">Live Alarm Clock</div>
+          <div id="desktop-clock" class="sidebar-label text-xl font-bold text-slate-900 dark:text-cyan-400 tabular-nums mt-0.5">--:--:--</div>
+          <button onclick="triggerTestAlarm()" class="mt-2 w-full py-1.5 px-2 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 text-xs font-semibold hover:bg-blue-100 transition flex items-center justify-center gap-1" title="Test Smart Alarm">
+            <span>🔔</span>
+            <span class="sidebar-label">Test Smart Alarm</span>
+          </button>
+        </div>
+
+        <div onclick="switchTab('profile')" class="cursor-pointer flex items-center gap-3 p-2 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-700/50 transition" title="Profile & Settings">
+          <div id="sidebar-avatar" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden">A</div>
+          <div class="sidebar-label min-w-0 flex-1">
+            <p id="sidebar-username" class="text-sm font-bold text-slate-900 dark:text-white truncate">Alex</p>
+            <p id="sidebar-email" class="text-xs text-slate-500 dark:text-slate-400 truncate">alex@example.com</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main-content-wrapper" class="flex-1 md:pl-64 pb-24 md:pb-10 transition-all duration-300">
+      <!-- Mobile Top Bar -->
+      <header class="md:hidden sticky top-0 z-10 bg-white/90 dark:bg-slateDark-800/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-700/70 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-sm">D</div>
+          <span class="font-extrabold text-lg text-slate-900 dark:text-white">DayFlow</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="switchTab('bin')" class="relative p-2 rounded-xl bg-slate-100 dark:bg-slateDark-900 text-slate-600 dark:text-slate-300" title="Recycle Bin">
+            🗑️
+            <span id="mobile-bin-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <span id="mobile-clock" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slateDark-900 text-slate-700 dark:text-cyan-400 tabular-nums">--:--</span>
+          <button onclick="switchTab('profile')" id="mobile-avatar" class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-sm overflow-hidden">A</button>
+        </div>
+      </header>
+
+      <div class="max-w-3xl mx-auto px-5 sm:px-8 pt-6 sm:pt-8">
+
+        <!-- ==================== TAB 0: HOME DASHBOARD OVERVIEW ==================== -->
+        <section id="view-home" class="space-y-6">
+          <!-- Hero Welcome Banner -->
+          <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-blue-600 via-blue-600 to-cyan-500 text-white shadow-xl shadow-blue-600/20 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div class="space-y-1.5">
+              <p id="home-date-badge" class="text-xs font-bold uppercase tracking-wider text-blue-100">Tuesday, November 24</p>
+              <h2 id="home-greeting-text" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Welcome back, Alex!</h2>
+              <p id="home-motto-text" class="text-sm text-blue-100 max-w-md">Small wins add up every single day.</p>
+            </div>
+            <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+              <button onclick="openAiAssistantModal('tasks')" class="px-4 py-2.5 rounded-2xl bg-cyan-300/25 hover:bg-cyan-300/35 text-white border border-white/30 font-bold text-xs sm:text-sm backdrop-blur-xs transition">
+                ✨ AI Smart Plan
+              </button>
+              <button onclick="openTaskModal()" class="px-4 py-2.5 rounded-2xl bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs sm:text-sm shadow-sm transition">
+                + Quick Task
+              </button>
+              <button onclick="switchTab('timer')" class="px-4 py-2.5 rounded-2xl bg-blue-800/50 hover:bg-blue-800/70 text-white border border-white/25 font-bold text-xs sm:text-sm transition">
+                ⏱️ Focus
+              </button>
+            </div>
+          </div>
+
+          <!-- Key Metrics Summary Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div onclick="switchTab('tasks')" class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 hover:border-blue-400 transition shadow-xs">
+              <p class="text-xs font-semibold text-slate-400">Pending Tasks</p>
+              <p id="home-stat-pending" class="text-2xl font-extrabold text-blue-600 dark:text-cyan-400 mt-1">0</p>
+              <p id="home-stat-completed-sub" class="text-[11px] text-slate-400 mt-0.5">0 completed</p>
+            </div>
+            <div onclick="switchTab('habits')" class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 hover:border-emerald-400 transition shadow-xs">
+              <p class="text-xs font-semibold text-slate-400">Habits Today</p>
+              <p id="home-stat-habits" class="text-2xl font-extrabold text-emerald-500 mt-1">0/0</p>
+              <p id="home-stat-streak-sub" class="text-[11px] text-slate-400 mt-0.5">🔥 0d top streak</p>
+            </div>
+            <div onclick="switchTab('notes')" class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 hover:border-violet-400 transition shadow-xs">
+              <p class="text-xs font-semibold text-slate-400">Quick Notes</p>
+              <p id="home-stat-notes" class="text-2xl font-extrabold text-violet-600 dark:text-violet-400 mt-1">0</p>
+              <p id="home-stat-folders-sub" class="text-[11px] text-slate-400 mt-0.5">4 folders</p>
+            </div>
+            <div onclick="switchTab('summary')" class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 hover:border-amber-400 transition shadow-xs">
+              <p class="text-xs font-semibold text-slate-400">Weekly Focus</p>
+              <p class="text-2xl font-extrabold text-amber-500 mt-1">82%</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">View analytics →</p>
+            </div>
+          </div>
+
+          <!-- Up Next Tasks & Active Habits Split -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Up Next Tasks -->
+            <div class="p-5 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-xs space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">📋 Up Next Today</h3>
+                <button onclick="switchTab('tasks')" class="text-xs font-bold text-blue-600 dark:text-cyan-400 hover:underline">View All →</button>
+              </div>
+              <div id="home-upcoming-tasks" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Daily Habits Snapshot -->
+            <div class="p-5 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-xs space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">⚡ Daily Habits</h3>
+                <button onclick="switchTab('habits')" class="text-xs font-bold text-blue-600 dark:text-cyan-400 hover:underline">Track Habits →</button>
+              </div>
+              <div id="home-habits-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Pinned / Recent Notes & Quick Module Shortcuts -->
+          <div class="p-5 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-xs space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">📌 Pinned &amp; Recent Notes</h3>
+              <button onclick="switchTab('notes')" class="text-xs font-bold text-blue-600 dark:text-cyan-400 hover:underline">Open Notes →</button>
+            </div>
+            <div id="home-notes-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 1: TASKS & DAILY ROUTINE ==================== -->
+        <section id="view-tasks" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 id="greeting-text" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Good morning, Alex</h2>
+                <span id="tasks-pending-pill" class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-cyan-400 text-xs font-bold border border-blue-200/70 dark:border-blue-800/60">
+                  4 pending
+                </span>
+              </div>
+              <p id="current-date-text" class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Tuesday, November 24</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button onclick="openAiAssistantModal('tasks')" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 text-white font-semibold text-sm shadow-md shadow-blue-600/20 flex items-center gap-1.5 transition">
+                <span>✨</span> AI Smart Breakdown
+              </button>
+              <button onclick="openTaskModal()" class="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 flex items-center gap-1.5 transition">
+                <span class="text-lg leading-none">+</span> Add Task
+              </button>
+            </div>
+          </div>
+
+          <!-- Routine Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="setRoutineFilter('All')" data-filter="All" class="routine-pill px-4 py-2 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-sm transition">All Routines</button>
+            <button onclick="setRoutineFilter('Morning')" data-filter="Morning" class="routine-pill px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slateDark-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">🌅 Morning</button>
+            <button onclick="setRoutineFilter('Afternoon')" data-filter="Afternoon" class="routine-pill px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slateDark-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">☀️ Afternoon</button>
+            <button onclick="setRoutineFilter('Evening')" data-filter="Evening" class="routine-pill px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slateDark-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">🌙 Evening</button>
+          </div>
+
+          <!-- Active Snooze Banner -->
+          <div id="snooze-banner" class="hidden p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">⏰</span>
+              <div>
+                <p class="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Snoozed Alarm Active</p>
+                <p id="snooze-banner-text" class="text-sm text-amber-900 dark:text-amber-100 font-medium"></p>
+              </div>
+            </div>
+            <button onclick="clearAllSnoozes()" class="text-xs font-semibold text-amber-700 dark:text-amber-300 underline shrink-0">Cancel Snooze</button>
+          </div>
+
+          <div id="tasks-container" class="space-y-6"></div>
+        </section>
+
+        <!-- ==================== TAB: FOCUS TIMER (DRAGGABLE DRUM + CUSTOM SAVED GRID) ==================== -->
+        <section id="view-timer" class="hidden space-y-6">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button onclick="switchTab('tasks')" class="p-2.5 rounded-xl bg-white dark:bg-slateDark-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition" title="Back to Tasks & Routine">
+                ←
+              </button>
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Focus Timer</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Drag digits up or down to set time, or tap a saved preset</p>
+              </div>
+            </div>
+            <button onclick="openTimerAlarmSettings()" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slateDark-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-blue-500 flex items-center gap-1.5 shadow-xs transition">
+              <span>🔔</span>
+              <span>Customize Alarm</span>
+            </button>
+          </div>
+
+          <!-- Big Interactive Timer Card -->
+          <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/80 dark:border-slate-700/80 shadow-md text-center space-y-6">
+            <!-- Active Timer Label & Sound Indicator -->
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <button onclick="openTimerAlarmSettings()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 text-xs font-bold hover:bg-blue-100 transition" title="Edit Timer Name & Sound">
+                <span>🏷️</span>
+                <span id="timer-active-label">Focus Session</span>
+                <span class="opacity-60">✎</span>
+              </button>
+              <span id="timer-active-sound-badge" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slateDark-900 text-slate-500 dark:text-slate-400 text-xs font-semibold">
+                🎵 Gentle Chime
+              </span>
+            </div>
+
+            <!-- Upper Digital Time Drum (Drag Up/Down or Scroll) -->
+            <div id="timer-drum-wrapper" class="relative py-4 px-3 rounded-3xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200/80 dark:border-slate-700/80 select-none">
+              <p id="timer-drag-hint" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3">
+                ↕ Drag numbers up/down (or scroll) to adjust
+              </p>
+
+              <div class="flex items-center justify-center gap-2 sm:gap-5">
+                <!-- Hours Drum Column -->
+                <div class="flex flex-col items-center">
+                  <button type="button" onclick="adjustTimerUnit('hours', 1)" class="timer-nudge-btn w-12 h-7 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-200/60 dark:hover:bg-slate-800 text-xs font-bold transition">▲</button>
+                  <div id="drum-hours" data-unit="hours" class="timer-drum-col cursor-ns-resize py-2 px-3 sm:px-5 rounded-2xl bg-white dark:bg-slateDark-800 border border-slate-200/80 dark:border-slate-700 shadow-xs transition active:scale-95">
+                    <div id="drum-hours-prev" class="text-sm sm:text-base font-semibold text-slate-300 dark:text-slate-600 tabular-nums">00</div>
+                    <div id="drum-hours-curr" class="text-4xl sm:text-6xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight my-0.5">00</div>
+                    <div id="drum-hours-next" class="text-sm sm:text-base font-semibold text-slate-300 dark:text-slate-600 tabular-nums">01</div>
+                  </div>
+                  <button type="button" onclick="adjustTimerUnit('hours', -1)" class="timer-nudge-btn w-12 h-7 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-200/60 dark:hover:bg-slate-800 text-xs font-bold transition">▼</button>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-1">Hours</span>
+                </div>
+
+                <span class="text-3xl sm:text-5xl font-extrabold text-slate-300 dark:text-slate-600 pb-6">:</span>
+
+                <!-- Minutes Drum Column -->
+                <div class="flex flex-col items-center">
+                  <button type="button" onclick="adjustTimerUnit('minutes', 1)" class="timer-nudge-btn w-12 h-7 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-200/60 dark:hover:bg-slate-800 text-xs font-bold transition">▲</button>
+                  <div id="drum-minutes" data-unit="minutes" class="timer-drum-col cursor-ns-resize py-2 px-3 sm:px-5 rounded-2xl bg-white dark:bg-slateDark-800 border border-slate-200/80 dark:border-slate-700 shadow-xs transition active:scale-95">
+                    <div id="drum-minutes-prev" class="text-sm sm:text-base font-semibold text-slate-300 dark:text-slate-600 tabular-nums">24</div>
+                    <div id="drum-minutes-curr" class="text-4xl sm:text-6xl font-extrabold text-blue-600 dark:text-cyan-400 tabular-nums tracking-tight my-0.5">25</div>
+                    <div id="drum-minutes-next" class="text-sm sm:text-base font-semibold text-slate-300 dark:text-slate-600 tabular-nums">26</div>
+                  </div>
+                  <button type="button" onclick="adjustTimerUnit('minutes', -1)" class="timer-nudge-btn w-12 h-7 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-200/60 dark:hover:bg-slate-800 text-xs font-bold transition">▼</button>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-1">Minutes</span>
+                </div>
+
+                <span class="text-3xl sm:text-5xl font-extrabold text-slate-300 dark:text-slate-600 pb-6">:</span>
+
+                <!-- Seconds Drum Column -->
+                <div class="flex flex-col items-center">
+                  <button type="button" onclick="adjustTimerUnit('seconds', 5)" class="timer-nudge-btn w-12 h-7 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-200/60 dark:hover:bg-slate-800 text-xs font-bold transition">▲</button>
+                  <div id="drum-seconds" data-unit="seconds" class="timer-drum-col cursor-ns-resize py-2 px-3 sm:px-5 rounded-2xl bg-white dark:bg-slateDark-800 border border-slate-200/80 dark:border-slate-700 shadow-xs transition active:scale-95">
+                    <div id="drum-seconds-prev" class="text-sm sm:text-base font-semibold text-slate-300 dark:text-slate-600 tabular-nums">55</div>
+                    <div id="drum-seconds-curr" class="text-4xl sm:text-6xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight my-0.5">00</div>
+                    <div id="drum-seconds-next" class="text-sm sm:text-base font-semibold text-slate-300 dark:text-slate-600 tabular-nums">05</div>
+                  </div>
+                  <button type="button" onclick="adjustTimerUnit('seconds', -5)" class="timer-nudge-btn w-12 h-7 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-200/60 dark:hover:bg-slate-800 text-xs font-bold transition">▼</button>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-1">Seconds</span>
+                </div>
+              </div>
+
+              <!-- Countdown Progress Bar -->
+              <div class="w-full max-w-md mx-auto h-2 rounded-full bg-slate-200 dark:bg-slateDark-800 overflow-hidden mt-5">
+                <div id="timer-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Big Timer Controls -->
+            <div class="flex items-center justify-center gap-3 flex-wrap">
+              <button id="btn-timer-start-pause" onclick="toggleTimerStartPause()" class="px-8 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-lg shadow-blue-600/25 flex items-center gap-2 transition">
+                <span id="timer-start-icon">▶</span>
+                <span id="timer-start-text">Start Timer</span>
+              </button>
+              <button onclick="resetTimer()" class="px-5 py-3.5 rounded-2xl bg-slate-100 dark:bg-slateDark-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm transition">
+                ↺ Reset
+              </button>
+              <button onclick="openSavePresetModal()" class="px-5 py-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 text-blue-600 dark:text-cyan-400 font-bold text-sm border border-blue-200/70 dark:border-blue-800/60 transition">
+                + Save Current
+              </button>
+            </div>
+          </div>
+
+          <!-- Saved Quick Timers Grid View (At the bottom of the big timer) -->
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Saved Quick Timers</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Tap a preset to load, or edit its name, duration &amp; alarm tone</p>
+              </div>
+              <button onclick="openPresetModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
+                + Add Quick Timer
+              </button>
+            </div>
+
+            <div id="saved-timers-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: HABIT TRACKER ==================== -->
+        <section id="view-habits" class="hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Habit Tracker</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Build consistency, one day at a time</p>
+            </div>
+            <button onclick="openHabitModal()" class="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 flex items-center gap-1.5 transition">
+              <span class="text-lg leading-none">+</span> New Habit
+            </button>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
+            <div class="flex items-end justify-between mb-3">
+              <div>
+                <span id="habit-percent" class="text-4xl font-extrabold text-blue-600 dark:text-cyan-400">0%</span>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1">Daily completion</p>
+              </div>
+              <span id="habit-fraction" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-300">0 of 0 habits complete</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slateDark-900 overflow-hidden">
+              <div id="habit-overall-bar" class="h-full bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="habits-container" class="space-y-3.5"></div>
+        </section>
+
+        <!-- ==================== TAB 3: QUICK NOTES ==================== -->
+        <section id="view-notes" class="hidden space-y-5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Quick Notes</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Organize notes by folder or type &amp; switch layouts</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openAiAssistantModal('notes')" class="py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 text-white font-semibold text-xs sm:text-sm shadow-md shadow-blue-600/20 flex items-center gap-1.5 transition">
+                <span>✨</span> AI Note
+              </button>
+              <button onclick="openNoteModal()" class="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 flex items-center gap-1.5 transition">
+                <span class="text-lg leading-none">+</span> New Note
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Bar + View Switcher (List View, Grid View, Card View) -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative flex-1">
+              <input type="text" id="note-search" oninput="renderNotes()" placeholder="Search notes by title, content, or folder..."
+                class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-slateDark-800 border border-slate-200/80 dark:border-slate-700/80 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-xs" />
+              <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-start p-1 rounded-2xl bg-white dark:bg-slateDark-800 border border-slate-200/80 dark:border-slate-700/80 shadow-xs shrink-0" role="group" aria-label="Notes View Mode">
+              <button type="button" onclick="setNoteViewMode('list')" data-note-view="list" class="note-view-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition" title="List View">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <span>List</span>
+              </button>
+              <button type="button" onclick="setNoteViewMode('grid')" data-note-view="grid" class="note-view-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition" title="Grid View">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/>
+                </svg>
+                <span>Grid</span>
+              </button>
+              <button type="button" onclick="setNoteViewMode('card')" data-note-view="card" class="note-view-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition" title="Card View">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                </svg>
+                <span>Card</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="note-folders-bar"></div>
+
+          <div onclick="openNoteModal()" class="cursor-pointer p-3.5 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-cyan-400 transition flex items-center justify-between text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 flex items-center justify-center font-bold">+</span>
+              <div>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Capture a thought</p>
+                <p id="quick-capture-hint" class="text-xs">Tap to add a note in your selected folder...</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-blue-600 dark:text-cyan-400 hidden sm:inline">Quick Add →</span>
+          </div>
+
+          <div id="notes-container"></div>
+        </section>
+
+        <!-- ==================== TAB 4: PRODUCTIVITY SUMMARY ==================== -->
+        <section id="view-summary" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Your Progress</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Small wins add up every single day</p>
+            </div>
+            <div class="grid grid-cols-2 p-1 bg-slate-200/70 dark:bg-slateDark-800 rounded-xl w-full sm:w-56">
+              <button id="summary-weekly-btn" onclick="setSummaryPeriod('weekly')" class="py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white shadow-sm transition">Weekly</button>
+              <button id="summary-monthly-btn" onclick="setSummaryPeriod('monthly')" class="py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 transition">Monthly</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-5 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Tasks completed</p>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="stat-tasks-done" class="text-3xl font-extrabold text-slate-900 dark:text-white">0</span>
+                <span id="stat-tasks-trend" class="text-xs font-bold text-emerald-500">+12%</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-500 flex items-center justify-center mb-3">
+                <span class="text-lg">🔥</span>
+              </div>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Top habit streak</p>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="stat-top-streak" class="text-3xl font-extrabold text-slate-900 dark:text-white">0</span>
+                <span class="text-sm font-semibold text-slate-500">days</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Completion rate</h3>
+                <p id="chart-subtitle" class="text-xs text-slate-400">Daily routine execution overview</p>
+              </div>
+              <span id="chart-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slateDark-900 text-slate-600 dark:text-slate-300">This week</span>
+            </div>
+
+            <div id="summary-chart" class="h-44 flex items-end justify-between gap-2 sm:gap-4 pt-4 px-2 border-b border-slate-100 dark:border-slate-700/70"></div>
+
+            <div class="mt-4 pt-2 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 flex items-center justify-center">🏆</span>
+                <span class="text-slate-500 dark:text-slate-400">Best window: <strong id="stat-best-day" class="text-emerald-600 dark:text-emerald-400">Wednesday</strong></span>
+              </div>
+              <span id="stat-completion-avg" class="font-bold text-slate-700 dark:text-slate-200">84% avg</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: RECYCLE BIN (RESTORE DELETED TASKS & NOTES) ==================== -->
+        <section id="view-bin" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Recycle Bin</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Accidentally deleted a task or note? Restore it with one tap.</p>
+            </div>
+            <button id="btn-empty-bin" onclick="emptyRecycleBin()" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 text-rose-600 dark:text-rose-400 text-xs font-bold border border-rose-200/70 dark:border-rose-800/50 transition">
+              Empty Bin
+            </button>
+          </div>
+
+          <!-- Bin Type Filter Pills -->
+          <div class="flex items-center gap-2">
+            <button onclick="setBinFilter('all')" data-bin-filter="all" class="bin-pill px-4 py-2 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-sm transition">All Deleted</button>
+            <button onclick="setBinFilter('task')" data-bin-filter="task" class="bin-pill px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slateDark-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">Tasks</button>
+            <button onclick="setBinFilter('note')" data-bin-filter="note" class="bin-pill px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slateDark-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">Notes</button>
+          </div>
+
+          <div id="bin-container" class="space-y-3"></div>
+        </section>
+
+        <!-- ==================== TAB 5: PROFILE & SETTINGS ==================== -->
+        <section id="view-profile" class="hidden space-y-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Profile &amp; Settings</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Customize your DayFlow workspace &amp; alarm preferences</p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div class="relative w-20 h-20 shrink-0 group">
+                <div id="profile-avatar-preview" class="w-20 h-20 rounded-2xl bg-blue-600 text-white text-2xl font-extrabold flex items-center justify-center shadow-md overflow-hidden border-2 border-slate-200 dark:border-slate-700">
+                  A
+                </div>
+                <label for="avatar-file-input" class="cursor-pointer absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md border-2 border-white dark:border-slateDark-800 transition" title="Change Display Photo">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </label>
+                <input type="file" id="avatar-file-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <h3 id="profile-display-name" class="text-xl font-bold text-slate-900 dark:text-white truncate">Alex</h3>
+                <p id="profile-display-email" class="text-sm text-slate-500 dark:text-slate-400 truncate">alex@example.com</p>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <span id="profile-display-role" class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400">Student</span>
+                  <label for="avatar-file-input" class="cursor-pointer text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slateDark-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    📷 Upload Photo
+                  </label>
+                  <button type="button" id="btn-remove-photo" onclick="resetAvatarToInitials()" class="hidden text-xs font-semibold px-2.5 py-1 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                    Remove Photo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-700/70 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Preset Avatars &amp; Badge Color</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button type="button" onclick="selectPresetAvatar('🎓')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slateDark-900 hover:scale-110 flex items-center justify-center text-base border border-slate-200 dark:border-slate-700 transition" title="Student Avatar">🎓</button>
+                  <button type="button" onclick="selectPresetAvatar('🧑‍💻')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slateDark-900 hover:scale-110 flex items-center justify-center text-base border border-slate-200 dark:border-slate-700 transition" title="Developer Avatar">🧑‍💻</button>
+                  <button type="button" onclick="selectPresetAvatar('🌟')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slateDark-900 hover:scale-110 flex items-center justify-center text-base border border-slate-200 dark:border-slate-700 transition" title="Star Avatar">🌟</button>
+                  <button type="button" onclick="selectPresetAvatar('🚀')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slateDark-900 hover:scale-110 flex items-center justify-center text-base border border-slate-200 dark:border-slate-700 transition" title="Rocket Avatar">🚀</button>
+                  <span class="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-0.5"></span>
+                  <button type="button" onclick="setAvatarColor('#2563eb')" class="w-6 h-6 rounded-full bg-blue-600 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition" title="Blue"></button>
+                  <button type="button" onclick="setAvatarColor('#06b6d4')" class="w-6 h-6 rounded-full bg-cyan-500 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition" title="Cyan"></button>
+                  <button type="button" onclick="setAvatarColor('#10b981')" class="w-6 h-6 rounded-full bg-emerald-500 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition" title="Emerald"></button>
+                  <button type="button" onclick="setAvatarColor('#8b5cf6')" class="w-6 h-6 rounded-full bg-violet-500 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition" title="Violet"></button>
+                  <button type="button" onclick="setAvatarColor('#f59e0b')" class="w-6 h-6 rounded-full bg-amber-500 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition" title="Amber"></button>
+                </div>
+              </div>
+            </div>
+
+            <form onsubmit="saveProfile(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Display Name</label>
+                <input type="text" id="edit-profile-name" required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Role / Focus</label>
+                <select id="edit-profile-role" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="Student">Student</option>
+                  <option value="Professional">Working Professional</option>
+                  <option value="Personal Growth">Personal Routine &amp; Habits</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Personal Goal / Motto</label>
+                <input type="text" id="edit-profile-motto" placeholder="e.g., Stay consistent with study blocks and daily hydration"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div class="sm:col-span-2 flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+                  Save Profile Changes
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="rounded-3xl bg-white dark:bg-slateDark-800 border border-slate-200/70 dark:border-slate-700/70 shadow-sm divide-y divide-slate-100 dark:divide-slate-700/70">
+            <div class="p-5 flex items-center justify-between">
+              <div>
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">Appearance Theme</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Switch between Light and Dark mode</p>
+              </div>
+              <div class="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slateDark-900 rounded-xl">
+                <button onclick="setTheme('light')" id="theme-btn-light" class="px-3 py-1.5 text-xs font-bold rounded-lg transition">Light</button>
+                <button onclick="setTheme('dark')" id="theme-btn-dark" class="px-3 py-1.5 text-xs font-bold rounded-lg transition">Dark</button>
+              </div>
+            </div>
+
+            <div class="p-5 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">Reminder Alarm Tone</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Standard alarm sound when tasks trigger</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="pref-sound" onchange="savePreferences()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                  <option value="chime">Gentle Chime</option>
+                  <option value="digital">Classic Alarm</option>
+                  <option value="pulse">Focus Pulse</option>
+                  <option value="bell">Zen Bell</option>
+                </select>
+                <button onclick="playAlarmSound()" class="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 text-xs font-bold" title="Preview Sound">▶</button>
+              </div>
+            </div>
+
+            <div class="p-5 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">OS Desktop &amp; Mobile Push Notifications</p>
+                <p id="notif-permission-status" class="text-xs text-slate-500 dark:text-slate-400">Receive system notifications when task or focus alarms ring</p>
+              </div>
+              <button type="button" id="btn-enable-os-notif" onclick="requestOsNotificationPermission()" class="px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 text-blue-600 dark:text-cyan-400 text-xs font-bold border border-blue-200/70 dark:border-blue-800/60 shrink-0 transition">
+                Enable Alerts
+              </button>
+            </div>
+
+            <div class="p-5 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">Progressive Web App (PWA) Status</p>
+                <p id="pwa-install-status" class="text-xs text-slate-500 dark:text-slate-400">Offline Service Worker active • Installable on Desktop &amp; Android</p>
+              </div>
+              <button type="button" id="btn-pwa-install-profile" onclick="triggerPwaInstall()" class="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200/70 dark:border-emerald-800/60 shrink-0 transition">
+                📲 Install App
+              </button>
+            </div>
+
+            <div class="p-5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-semibold text-sm text-slate-900 dark:text-white">✨ Gemini AI Assistant Mode</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Works offline via Smart Local AI Planner, or add a Gemini API Key for live LLM responses</p>
+                </div>
+                <span id="ai-mode-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-cyan-400 text-[11px] font-bold">Built-in Smart AI</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="password" id="pref-gemini-key" placeholder="Optional: Paste Google Gemini API Key (AIza...)"
+                  class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <button type="button" onclick="saveGeminiApiKey()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                  Save Key
+                </button>
+              </div>
+            </div>
+
+            <div class="p-5 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">Voice Task Announcement</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Speak task title aloud when alarm rings</p>
+              </div>
+              <input type="checkbox" id="pref-voice" onchange="savePreferences()" class="w-5 h-5 accent-blue-600 rounded cursor-pointer" />
+            </div>
+
+            <div class="p-5 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">Default Quick-Snooze</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Supports 5, 15, 30, and 60 min intervals</p>
+              </div>
+              <select id="pref-snooze" onchange="savePreferences()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                <option value="5">5 mins</option>
+                <option value="15">15 mins</option>
+                <option value="30">30 mins</option>
+                <option value="60">60 mins</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="handleLogout()" class="w-full py-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 text-rose-600 dark:text-rose-400 font-bold text-sm border border-rose-200/70 dark:border-rose-800/50 transition">
+            Log Out
+          </button>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-slateDark-800/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-700/80 flex justify-around items-center py-2 px-1 z-20">
+      <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-[11px] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Home
+      </button>
+      <button onclick="switchTab('tasks')" data-nav="tasks" class="nav-btn relative flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[11px] font-semibold">
+        <span id="mobile-task-badge" class="hidden absolute top-0 right-1.5 px-1.5 py-0.2 rounded-full bg-blue-600 text-white text-[9px] font-extrabold">0</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        Tasks
+      </button>
+      <button onclick="switchTab('timer')" data-nav="timer" class="nav-btn flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[11px] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Timer
+      </button>
+      <button onclick="switchTab('habits')" data-nav="habits" class="nav-btn flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[11px] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        Habits
+      </button>
+      <button onclick="switchTab('notes')" data-nav="notes" class="nav-btn flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[11px] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        Notes
+      </button>
+      <button onclick="switchTab('summary')" data-nav="summary" class="nav-btn flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[11px] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Summary
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT TASK ==================== -->
+  <div id="modal-task" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slateDark-800 rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-100 dark:border-slate-700">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="modal-task-title" class="text-lg font-extrabold text-slate-900 dark:text-white">New Task</h3>
+        <button onclick="closeModal('modal-task')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveTask(event)" class="space-y-4">
+        <input type="hidden" id="task-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Task title</label>
+          <input type="text" id="task-title" required placeholder="e.g., Review lecture notes"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Alarm Time</label>
+            <input type="time" id="task-time" required
+              class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Routine Schedule</label>
+            <select id="task-routine" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="Morning">🌅 Morning</option>
+              <option value="Afternoon">☀️ Afternoon</option>
+              <option value="Evening">🌙 Evening</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200/70 dark:border-slate-700/70">
+          <div>
+            <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Smart Alarm Reminder</p>
+            <p class="text-[11px] text-slate-400">Ring alarm with 5/15/30/60m snooze</p>
+          </div>
+          <input type="checkbox" id="task-alarm-enabled" checked class="w-5 h-5 accent-blue-600 rounded cursor-pointer" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Notes (optional)</label>
+          <textarea id="task-notes" rows="2" placeholder="Add any notes here..."
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" id="btn-delete-task" onclick="deleteTaskFromModal()" class="hidden px-4 py-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-semibold text-sm">Move to Bin</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CUSTOMIZE ACTIVE TIMER ALARM ==================== -->
+  <div id="modal-timer-settings" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slateDark-800 rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-100 dark:border-slate-700">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Customize Timer &amp; Alarm</h3>
+        <button onclick="closeModal('modal-timer-settings')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveTimerAlarmSettings(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Timer Name / Label</label>
+          <input type="text" id="active-timer-name-input" required placeholder="e.g., Deep Study Block"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Timer Alarm Sound</label>
+          <div class="flex items-center gap-2">
+            <select id="active-timer-sound-input" class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+              <option value="chime">🎵 Gentle Chime</option>
+              <option value="digital">⏰ Classic Alarm</option>
+              <option value="pulse">⚡ Focus Pulse</option>
+              <option value="bell">🔔 Zen Bell</option>
+            </select>
+            <button type="button" onclick="previewSelectedTimerSound('active-timer-sound-input')" class="px-4 py-3 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 text-xs font-bold">
+              ▶ Test
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">
+          Apply to Timer
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT SAVED QUICK TIMER PRESET ==================== -->
+  <div id="modal-timer-preset" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slateDark-800 rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-100 dark:border-slate-700">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="modal-preset-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Saved Quick Timer</h3>
+        <button onclick="closeModal('modal-timer-preset')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveTimerPreset(event)" class="space-y-4">
+        <input type="hidden" id="preset-id" />
+        <div class="grid grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Icon</label>
+            <select id="preset-icon" class="w-full px-2.5 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-base text-center">
+              <option value="🍅">🍅</option>
+              <option value="📚">📚</option>
+              <option value="☕">☕</option>
+              <option value="🧘">🧘</option>
+              <option value="🏋️">🏋️</option>
+              <option value="🍳">🍳</option>
+              <option value="💻">💻</option>
+              <option value="⏱️">⏱️</option>
+            </select>
+          </div>
+          <div class="col-span-3">
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Timer Name</label>
+            <input type="text" id="preset-name" required placeholder="e.g., Pomodoro Study"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Hours</label>
+            <input type="number" id="preset-hours" min="0" max="23" value="0" required
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm text-center font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Minutes</label>
+            <input type="number" id="preset-minutes" min="0" max="59" value="25" required
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm text-center font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Seconds</label>
+            <input type="number" id="preset-seconds" min="0" max="59" value="0" required
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm text-center font-bold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Custom Alarm Sound</label>
+          <div class="flex items-center gap-2">
+            <select id="preset-sound" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+              <option value="chime">🎵 Gentle Chime</option>
+              <option value="digital">⏰ Classic Alarm</option>
+              <option value="pulse">⚡ Focus Pulse</option>
+              <option value="bell">🔔 Zen Bell</option>
+            </select>
+            <button type="button" onclick="previewSelectedTimerSound('preset-sound')" class="px-3.5 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 text-xs font-bold">
+              ▶ Test
+            </button>
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" id="btn-delete-preset" onclick="deletePresetFromModal()" class="hidden px-4 py-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-semibold text-sm">Remove</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">Save Quick Timer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD HABIT ==================== -->
+  <div id="modal-habit" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slateDark-800 rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-100 dark:border-slate-700">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Create Daily Habit</h3>
+        <button onclick="closeModal('modal-habit')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveHabit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Habit Title</label>
+          <input type="text" id="habit-title" required placeholder="e.g., Read 20 pages"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Daily Target</label>
+            <input type="number" id="habit-target" required min="1" max="100" value="1"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Unit / Icon</label>
+            <select id="habit-icon" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm">
+              <option value="📖">📖 Pages / Reading</option>
+              <option value="💧">💧 Glasses of Water</option>
+              <option value="💬">💬 Minutes Practice</option>
+              <option value="🏃">🏃 Workout / Steps</option>
+              <option value="🧘">🧘 Mindfulness</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">Add Habit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT NOTE ==================== -->
+  <div id="modal-note" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slateDark-800 rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-100 dark:border-slate-700">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="modal-note-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Quick Note</h3>
+        <button onclick="closeModal('modal-note')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveNote(event)" class="space-y-4">
+        <input type="hidden" id="note-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Title</label>
+          <input type="text" id="note-title" required placeholder="e.g., Midterm study plan"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Folder / Note Type</label>
+            <select id="note-folder" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+          <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700">
+            <label for="note-pinned" class="text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">📌 Pin Note</label>
+            <input type="checkbox" id="note-pinned" class="w-4 h-4 accent-blue-600 rounded cursor-pointer" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Content</label>
+          <textarea id="note-body" rows="5" required placeholder="Write your note here..."
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <div class="flex gap-2.5">
+          <button type="button" id="btn-delete-note" onclick="deleteNoteFromModal()" class="hidden px-4 py-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-semibold text-sm">Move to Bin</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CREATE NEW FOLDER ==================== -->
+  <div id="modal-folder" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-slateDark-800 rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-100 dark:border-slate-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">New Note Folder</h3>
+        <button onclick="closeModal('modal-folder')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveNewFolder(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Folder / Category Name</label>
+          <input type="text" id="folder-name-input" required maxlength="24" placeholder="e.g., Thesis, Ideas, Journal"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Folder Icon &amp; Color</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="folder-icon-input" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm">
+              <option value="📁">📁 Folder</option>
+              <option value="📚">📚 Study</option>
+              <option value="💼">💼 Project</option>
+              <option value="💡">💡 Ideas</option>
+              <option value="🛒">🛒 Lists</option>
+              <option value="📝">📝 Journal</option>
+            </select>
+            <select id="folder-color-input" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm">
+              <option value="blue">Blue</option>
+              <option value="emerald">Emerald</option>
+              <option value="amber">Amber</option>
+              <option value="violet">Violet</option>
+              <option value="rose">Rose</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">
+          Create Folder
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN SMART ALARM / TIMER OVERLAY ==================== -->
+  <div id="alarm-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-5">
+    <div class="w-full max-w-md bg-white dark:bg-slateDark-800 rounded-3xl p-7 text-center shadow-2xl border border-blue-500/30">
+      <div class="w-20 h-20 mx-auto rounded-full bg-blue-600/15 text-blue-600 dark:text-cyan-400 flex items-center justify-center mb-5 alarm-ring-pulse">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+        </svg>
+      </div>
+      <span id="alarm-badge-label" class="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-cyan-400 text-xs font-extrabold uppercase tracking-wider mb-2">
+        DayFlow Smart Alarm
+      </span>
+      <h3 id="alarm-task-title" class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">Review lecture notes</h3>
+      <p id="alarm-task-time" class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">8:30 AM • Morning Routine</p>
+      <p id="alarm-task-note" class="text-xs text-slate-400 italic mb-6"></p>
+
+      <div id="alarm-snooze-section" class="mb-6">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Snooze Alarm For</p>
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="snoozeActiveAlarm(5)" class="py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-700 dark:text-amber-300 font-bold text-xs border border-amber-200/70 dark:border-amber-800/60 transition">5 min</button>
+          <button onclick="snoozeActiveAlarm(15)" class="py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-700 dark:text-amber-300 font-bold text-xs border border-amber-200/70 dark:border-amber-800/60 transition">15 min</button>
+          <button onclick="snoozeActiveAlarm(30)" class="py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-700 dark:text-amber-300 font-bold text-xs border border-amber-200/70 dark:border-amber-800/60 transition">30 min</button>
+          <button onclick="snoozeActiveAlarm(60)" class="py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-700 dark:text-amber-300 font-bold text-xs border border-amber-200/70 dark:border-amber-800/60 transition">60 min</button>
+        </div>
+      </div>
+
+      <div id="alarm-actions-grid" class="grid grid-cols-2 gap-3">
+        <button onclick="dismissActiveAlarm(false)" class="py-3.5 rounded-2xl bg-slate-100 dark:bg-slateDark-900 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold text-sm transition">
+          Dismiss
+        </button>
+        <button id="alarm-primary-btn" onclick="dismissActiveAlarm(true)" class="py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition">
+          ✓ Complete Task
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AI SMART PRODUCTIVITY ASSISTANT ==================== -->
+  <div id="modal-ai-assistant" class="hidden fixed inset-0 z-40 bg-slate-900/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-white dark:bg-slateDark-800 rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-100 dark:border-slate-700 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white flex items-center justify-center text-base shadow-sm">✨</div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">DayFlow AI Assistant</h3>
+            <p class="text-[11px] text-slate-400">Break down goals into routine tasks or structured study notes</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-ai-assistant')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slateDark-900 rounded-xl">
+        <button type="button" id="ai-tab-tasks" onclick="switchAiAssistantMode('tasks')" class="py-2 text-xs font-bold rounded-lg bg-white dark:bg-slateDark-800 text-blue-600 dark:text-cyan-400 shadow-xs transition">
+          📋 Generate Routine Tasks
+        </button>
+        <button type="button" id="ai-tab-notes" onclick="switchAiAssistantMode('notes')" class="py-2 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 transition">
+          📝 Generate Study Note
+        </button>
+      </div>
+
+      <!-- Prompt Input -->
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400">What is your goal or topic?</label>
+        <textarea id="ai-prompt-input" rows="3" placeholder="e.g., Prepare for IT 105 Final Web App Defense tomorrow"
+          class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+
+        <!-- Quick Prompt Chips -->
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" onclick="setAiSamplePrompt('Prepare for IT 105 Final Project Defense')" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slateDark-900 hover:bg-blue-50 text-[11px] font-medium text-slate-600 dark:text-slate-300 transition">
+            🎓 Final Project Defense
+          </button>
+          <button type="button" onclick="setAiSamplePrompt('Healthy morning study & workout routine')" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slateDark-900 hover:bg-blue-50 text-[11px] font-medium text-slate-600 dark:text-slate-300 transition">
+            🌅 Morning Study &amp; Workout
+          </button>
+          <button type="button" onclick="setAiSamplePrompt('Review Data Structures & Algorithms exam')" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slateDark-900 hover:bg-blue-50 text-[11px] font-medium text-slate-600 dark:text-slate-300 transition">
+            💻 Exam Review Plan
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="btn-ai-generate" onclick="runAiAssistantGeneration()" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 text-white font-bold text-sm shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 transition">
+        <span>✨</span>
+        <span id="btn-ai-generate-label">Generate Smart Action Plan</span>
+      </button>
+
+      <!-- AI Preview Results Container -->
+      <div id="ai-result-box" class="hidden space-y-3 pt-2 border-t border-slate-100 dark:border-slate-700/70">
+        <div class="flex items-center justify-between">
+          <span id="ai-result-source-label" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400">Generated Plan Preview</span>
+          <span class="text-[11px] text-slate-400">Review before adding</span>
+        </div>
+        <div id="ai-result-preview" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
+        <button type="button" onclick="applyAiGeneratedContent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition">
+          ✓ Add All to My Workspace
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
