@@ -400,9 +400,17 @@ async function handleLogin(e) {
     const credential = await firebaseAuth.signInWithEmailAndPassword(email, password);
     await loginFirebaseUser(credential.user);
   } catch (error) {
-    err.textContent = error.code === 'auth/invalid-credential'
-      ? 'Invalid email or password.'
-      : 'Unable to sign in. Please try again.';
+    if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
+      err.textContent = 'Invalid email or password.';
+    } else if (error.code === 'auth/invalid-email') {
+      err.textContent = 'Please enter a valid email address.';
+    } else if (error.code === 'auth/operation-not-allowed') {
+      err.textContent = 'Email/Password sign-in is not enabled in Firebase.';
+    } else if (error.code === 'auth/unauthorized-domain') {
+      err.textContent = 'This website domain is not authorized in Firebase Authentication.';
+    } else {
+      err.textContent = 'Unable to sign in. ' + (error.message || 'Please try again.');
+    }
     err.classList.remove('hidden');
   }
 }
@@ -438,9 +446,19 @@ async function handleRegister(e) {
     showToast('Welcome to DayFlow, ' + name + '!');
   } catch (error) {
     const err = document.getElementById('auth-error');
-    err.textContent = error.code === 'auth/email-already-in-use'
-      ? 'An account with this email already exists. Please sign in.'
-      : 'Unable to create account. Please try again.';
+    if (error.code === 'auth/email-already-in-use') {
+      err.textContent = 'An account with that email already exists. Please sign in.';
+    } else if (error.code === 'auth/weak-password') {
+      err.textContent = 'Password must be at least 6 characters.';
+    } else if (error.code === 'auth/invalid-email') {
+      err.textContent = 'Please enter a valid email address.';
+    } else if (error.code === 'auth/operation-not-allowed') {
+      err.textContent = 'Email/Password sign-in is not enabled in Firebase.';
+    } else if (error.code === 'auth/unauthorized-domain') {
+      err.textContent = 'This website domain is not authorized in Firebase Authentication.';
+    } else {
+      err.textContent = 'Unable to create account. ' + (error.message || 'Please try again.');
+    }
     err.classList.remove('hidden');
   }
 }
@@ -1907,8 +1925,8 @@ function renderNotes() {
             </div>
           </div>
           <div onclick="openNoteModal('${n.id}')" class="cursor-pointer space-y-2">
-            <h4 class="font-extrabold text-lg text-slate-900 dark:text-white">${escapeHtml(n.title)}</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(n.body)}</p>
+            <h4 class="font-extrabold text-lg text-slate-900 dark:text-white">${escapeHtml(payload.title)}</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(payload.body)}</p>
           </div>
         </div>
       `;
@@ -2547,7 +2565,7 @@ function buildSmartHeuristicPlan(goal, mode) {
     type: 'note',
     title: `Study Guide: ${cleanGoal}`,
     folder: 'Study',
-    body: `• Core Objective: ${cleanGoal}\n• Key Action Steps:\n  1. Break down main concepts into small, testable milestones.\n  2. Practice active recall and summarize takeaways in your own words.\n  3. Schedule a 25-minute Focus Timer review block before deadline.`
+    body: `• Core Objective: ${cleanGoal}\n• Key Action Steps:\n  1. Break down main concepts into small, testable milestones.\n 2. Practice active recall and summarize takeaways in your own words.\n 3. Schedule a 25-minute Focus Timer review block before deadline.`
   };
 }
 
