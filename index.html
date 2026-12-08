@@ -303,7 +303,7 @@
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Password</label>
           <div class="relative">
-            <input type="password" id="reg-password" required minlength="4" placeholder="Create a password"
+            <input type="password" id="reg-password" required minlength="6" placeholder="Create a password"
               class="w-full pl-4 pr-11 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
             <button type="button" onclick="togglePasswordVisibility('reg-password', this)" aria-label="Show password" title="Show password"
               class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 transition">
@@ -716,7 +716,7 @@
                 <span id="habit-percent" class="text-4xl font-extrabold text-blue-600 dark:text-cyan-400">0%</span>
                 <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1">Daily completion</p>
               </div>
-              <span id="habit-fraction" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-300">0 of 0 habits complete</span>
+              <span id="habit-fraction" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-50 dark:bg-emerald-950/60 text-blue-600 dark:text-cyan-300">0 of 0 habits complete</span>
             </div>
             <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slateDark-900 overflow-hidden">
               <div id="habit-overall-bar" class="h-full bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -768,7 +768,7 @@
               </button>
               <button type="button" onclick="setNoteViewMode('card')" data-note-view="card" class="note-view-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition" title="Card View">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2H5a2 2 0 00-2 2v2M7 7h10"/>
                 </svg>
                 <span>Card</span>
               </button>
@@ -1005,16 +1005,9 @@
               <div class="flex items-center justify-between">
                 <div>
                   <p class="font-semibold text-sm text-slate-900 dark:text-white">✨ Gemini AI Assistant Mode</p>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Works offline via Smart Local AI Planner, or uses live Gemini API responses</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Works offline via Smart Local AI Planner, or uses shared live Gemini responses</p>
                 </div>
                 <span id="ai-mode-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-cyan-400 text-[11px] font-bold">Built-in Smart AI</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <input type="password" id="pref-gemini-key" placeholder="Optional: Paste Google Gemini API Key (AIza...)"
-                  class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                <button type="button" onclick="saveGeminiApiKey()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
-                  Save Key
-                </button>
               </div>
             </div>
 
@@ -1088,18 +1081,18 @@
       <form onsubmit="saveTask(event)" class="space-y-4">
         <input type="hidden" id="task-id" />
         <div>
-          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Task title</label>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Task title</label>
           <input type="text" id="task-title" required placeholder="e.g., Review lecture notes"
             class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Alarm Time</label>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Alarm Time</label>
             <input type="time" id="task-time" required
               class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Routine Schedule</label>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Routine Schedule</label>
             <select id="task-routine" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="Morning">🌅 Morning</option>
               <option value="Afternoon">☀️ Afternoon</option>
@@ -1115,7 +1108,7 @@
           <input type="checkbox" id="task-alarm-enabled" checked class="w-5 h-5 accent-blue-600 rounded cursor-pointer" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Notes (optional)</label>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Notes (optional)</label>
           <textarea id="task-notes" rows="2" placeholder="Add any notes here..."
             class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
         </div>
@@ -1143,13 +1136,13 @@
         <div>
           <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Timer Alarm Sound</label>
           <div class="flex items-center gap-2">
-            <select id="active-timer-sound-input" class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+            <select id="active-timer-sound-input" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
               <option value="chime">🎵 Gentle Chime</option>
               <option value="digital">⏰ Classic Alarm</option>
               <option value="pulse">⚡ Focus Pulse</option>
               <option value="bell">🔔 Zen Bell</option>
             </select>
-            <button type="button" onclick="previewSelectedTimerSound('active-timer-sound-input')" class="px-4 py-3 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 text-xs font-bold">
+            <button type="button" onclick="previewSelectedTimerSound('active-timer-sound-input')" class="px-3.5 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 text-xs font-bold">
               ▶ Test
             </button>
           </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dayflow-pwa-cache-v7';
+const CACHE_NAME = 'dayflow-pwa-cache-v9';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
