@@ -456,6 +456,10 @@ async function handleRegister(e) {
       err.textContent = 'Email/Password sign-in is not enabled in Firebase.';
     } else if (error.code === 'auth/unauthorized-domain') {
       err.textContent = 'This website domain is not authorized in Firebase Authentication.';
+    } else if (error.code === 'permission-denied') {
+      err.textContent = 'Firebase account created, but Firestore permission was denied. Apply the Firestore rules and try again.';
+    } else if (error.code === 'unavailable') {
+      err.textContent = 'Firebase is temporarily unavailable. Check your internet connection and try again.';
     } else {
       err.textContent = 'Unable to create account. ' + (error.message || 'Please try again.');
     }
