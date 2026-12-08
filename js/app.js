@@ -14,6 +14,30 @@ let currentNoteViewMode = 'grid';
 let currentBinFilter = 'all';
 let isSidebarCollapsed = false;
 
+const firebaseConfig = {
+  apiKey: 'AIzaSyB4i5k0CB_kI1ZglupSi3TtDMdZfiu-CLo',
+  authDomain: 'dayflow-18f4a.firebaseapp.com',
+  projectId: 'dayflow-18f4a',
+  storageBucket: 'dayflow-18f4a.firebasestorage.app',
+  messagingSenderId: '307745845113',
+  appId: '1:307745845113:web:c15c816ab26302e18c89a8',
+  measurementId: 'G-PQPBV9T843'
+};
+
+let firebaseApp = null;
+let firebaseAuth = null;
+let firebaseDb = null;
+
+try {
+  if (window.firebase) {
+    firebaseApp = firebase.initializeApp(firebaseConfig);
+    firebaseAuth = firebase.auth(firebaseApp);
+    firebaseDb = firebase.firestore(firebaseApp);
+  }
+} catch (err) {
+  console.warn('Firebase could not initialize:', err);
+}
+
 let activeAlarmTask = null;
 let activeAlarmIsTimer = false;
 let alarmAudioInterval = null;
@@ -124,35 +148,64 @@ function saveUsers(users) {
   localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
 }
 
-function loadUserData(email) {
+async function loadUserData(email) {
   const raw = localStorage.getItem(STORAGE_KEYS.DATA_PREFIX + email);
   if (raw) {
     appData = JSON.parse(raw);
-    if (!appData.noteFolders || appData.noteFolders.length === 0) {
-      appData.noteFolders = JSON.parse(JSON.stringify(DEFAULT_NOTE_FOLDERS));
-    }
-    appData.notes.forEach(n => {
-      if (!n.folder) n.folder = 'Personal';
-    });
-    if (!appData.timerPresets) {
-      appData.timerPresets = JSON.parse(JSON.stringify(DEFAULT_TIMER_PRESETS));
-    }
-    if (!appData.bin) {
-      appData.bin = [];
-    }
-    if (appData.preferences) {
-      currentNoteViewMode = appData.preferences.noteViewMode || 'grid';
-      isSidebarCollapsed = !!appData.preferences.sidebarCollapsed;
-    }
   } else {
     appData = getDefaultData();
+  }
+
+  if (firebaseDb && firebaseAuth && firebaseAuth.currentUser) {
+    try {
+      const uid = firebaseAuth.currentUser.uid;
+      const snapshot = await firebaseDb.collection('users').doc(uid).collection('app').doc('dayflow').get();
+      if (snapshot.exists) {
+        appData = snapshot.data().appData;
+      } else {
+        await saveUserData();
+      }
+    } catch (err) {
+      console.warn('Could not load Firestore data:', err);
+    }
+  } else {
     saveUserData();
+  }
+
+  normalizeLoadedUserData();
+}
+
+function normalizeLoadedUserData() {
+  if (!appData.noteFolders || appData.noteFolders.length === 0) {
+    appData.noteFolders = JSON.parse(JSON.stringify(DEFAULT_NOTE_FOLDERS));
+  }
+  if (!appData.notes) appData.notes = [];
+  appData.notes.forEach(n => {
+    if (!n.folder) n.folder = 'Personal';
+  });
+  if (!appData.tasks) appData.tasks = [];
+  if (!appData.habits) appData.habits = [];
+  if (!appData.timerPresets) appData.timerPresets = JSON.parse(JSON.stringify(DEFAULT_TIMER_PRESETS));
+  if (!appData.bin) appData.bin = [];
+  if (appData.preferences) {
+    currentNoteViewMode = appData.preferences.noteViewMode || 'grid';
+    isSidebarCollapsed = !!appData.preferences.sidebarCollapsed;
   }
 }
 
-function saveUserData() {
+async function saveUserData() {
   if (!currentUser || !appData) return;
   localStorage.setItem(STORAGE_KEYS.DATA_PREFIX + currentUser.email, JSON.stringify(appData));
+
+  if (firebaseDb && firebaseAuth && firebaseAuth.currentUser) {
+    try {
+      const uid = firebaseAuth.currentUser.uid;
+      await firebaseDb.collection('users').doc(uid).collection('app').doc('dayflow').set({ appData }, { merge: true });
+    } catch (err) {
+      console.warn('Could not save Firestore data:', err);
+    }
+  }
+
   updateNotificationBadges();
 }
 
@@ -161,16 +214,33 @@ window.addEventListener('DOMContentLoaded', () => {
   getUsers();
   initTimerDrumDrag();
   initPwaAndNotifications();
-  const savedEmail = localStorage.getItem(STORAGE_KEYS.SESSION);
-  if (savedEmail) {
-    const user = getUsers().find(u => u.email === savedEmail);
+
+  if (firebaseAuth) {
+    firebaseAuth.onAuthStateChanged(async (firebaseUser) => {
+      if (firebaseUser) {
+        await loginFirebaseUser(firebaseUser);
+      } else {
+        const savedEmail = localStorage.getItem(STORAGE_KEYS.SESSION);
+        const demoUser = savedEmail ? getUsers().find(u => u.email === savedEmail) : null;
+        if (demoUser && demoUser.email === 'alex@example.com') {
+          await loginSuccess(demoUser);
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.SESSION);
+          showScreen('screen-welcome');
+          startClockAndAlarmEngine();
+        }
+      }
+    });
+  } else {
+    const savedEmail = localStorage.getItem(STORAGE_KEYS.SESSION);
+    const user = savedEmail ? getUsers().find(u => u.email === savedEmail) : null;
     if (user) {
       loginSuccess(user);
-      return;
+    } else {
+      showScreen('screen-welcome');
+      startClockAndAlarmEngine();
     }
   }
-  showScreen('screen-welcome');
-  startClockAndAlarmEngine();
 });
 
 function showScreen(screenId) {
@@ -314,60 +384,96 @@ function updateNotificationBadges() {
 }
 
 // ==================== AUTHENTICATION ====================
-function handleLogin(e) {
+async function handleLogin(e) {
   e.preventDefault();
   const email = document.getElementById('login-email').value.trim().toLowerCase();
   const password = document.getElementById('login-password').value;
-  const user = getUsers().find(u => u.email === email && u.password === password);
+  const err = document.getElementById('auth-error');
 
-  if (!user) {
-    const err = document.getElementById('auth-error');
-    err.textContent = 'Invalid email or password. Try alex@example.com / dayflow123 or create an account.';
+  if (!firebaseAuth) {
+    err.textContent = 'Firebase is unavailable. Try Instant Demo Login.';
     err.classList.remove('hidden');
     return;
   }
-  loginSuccess(user);
+
+  try {
+    const credential = await firebaseAuth.signInWithEmailAndPassword(email, password);
+    await loginFirebaseUser(credential.user);
+  } catch (error) {
+    err.textContent = error.code === 'auth/invalid-credential'
+      ? 'Invalid email or password.'
+      : 'Unable to sign in. Please try again.';
+    err.classList.remove('hidden');
+  }
 }
 
-function handleRegister(e) {
+async function handleRegister(e) {
   e.preventDefault();
   const name = document.getElementById('reg-name').value.trim();
   const email = document.getElementById('reg-email').value.trim().toLowerCase();
   const password = document.getElementById('reg-password').value;
   const role = document.getElementById('reg-role').value;
 
-  const users = getUsers();
-  if (users.some(u => u.email === email)) {
-    alert('An account with this email already exists. Please sign in.');
-    switchAuthMode('login');
+  if (!firebaseAuth) {
+    showToast('Firebase is unavailable. Try Instant Demo Login.');
     return;
   }
 
-  const newUser = {
-    email,
-    password,
-    name,
-    role,
-    motto: 'Stay focused and build daily momentum.',
-    avatarColor: '#2563eb',
-    avatarImage: null,
-    avatarEmoji: null
+  try {
+    const credential = await firebaseAuth.createUserWithEmailAndPassword(email, password);
+    await credential.user.updateProfile({ displayName: name });
+
+    const profile = {
+      email,
+      name,
+      role,
+      motto: 'Stay focused and build daily momentum.',
+      avatarColor: '#2563eb',
+      avatarImage: null,
+      avatarEmoji: null
+    };
+
+    await firebaseDb.collection('users').doc(credential.user.uid).set(profile, { merge: true });
+    await loginFirebaseUser(credential.user, profile);
+    showToast('Welcome to DayFlow, ' + name + '!');
+  } catch (error) {
+    const err = document.getElementById('auth-error');
+    err.textContent = error.code === 'auth/email-already-in-use'
+      ? 'An account with this email already exists. Please sign in.'
+      : 'Unable to create account. Please try again.';
+    err.classList.remove('hidden');
+  }
+}
+
+async function loginFirebaseUser(firebaseUser, knownProfile = null) {
+  let profile = knownProfile;
+  if (!profile && firebaseDb) {
+    try {
+      const profileSnapshot = await firebaseDb.collection('users').doc(firebaseUser.uid).get();
+      profile = profileSnapshot.exists ? profileSnapshot.data() : null;
+    } catch (err) {
+      console.warn('Could not load profile:', err);
+    }
+  }
+
+  const user = {
+    email: firebaseUser.email,
+    name: profile?.name || firebaseUser.displayName || 'DayFlow User',
+    role: profile?.role || 'Student',
+    motto: profile?.motto || 'Stay focused and build daily momentum.',
+    avatarColor: profile?.avatarColor || '#2563eb',
+    avatarImage: profile?.avatarImage || null,
+    avatarEmoji: profile?.avatarEmoji || null,
+    uid: firebaseUser.uid
   };
-  users.push(newUser);
-  saveUsers(users);
-  loginSuccess(newUser);
-  showToast('Welcome to DayFlow, ' + name + '!');
+
+  await loginSuccess(user);
 }
 
-function quickDemoLogin() {
-  const demo = getUsers().find(u => u.email === 'alex@example.com') || getUsers()[0];
-  loginSuccess(demo);
-}
-
-function loginSuccess(user) {
+async function loginSuccess(user) {
   currentUser = user;
   localStorage.setItem(STORAGE_KEYS.SESSION, user.email);
-  loadUserData(user.email);
+  await loadUserData(user.email);
   applyTheme(appData.preferences.theme || 'light');
   applySidebarState();
   syncProfileUI();
@@ -377,8 +483,11 @@ function loginSuccess(user) {
   startClockAndAlarmEngine();
 }
 
-function handleLogout() {
+async function handleLogout() {
   localStorage.removeItem(STORAGE_KEYS.SESSION);
+  if (firebaseAuth && firebaseAuth.currentUser) {
+    try { await firebaseAuth.signOut(); } catch (err) {}
+  }
   currentUser = null;
   appData = null;
   showScreen('screen-welcome');
@@ -459,13 +568,29 @@ function resetAvatarToInitials() {
   showToast('Reverted to initials avatar.');
 }
 
-function persistCurrentUser() {
+async function persistCurrentUser() {
   if (!currentUser) return;
   const users = getUsers();
   const idx = users.findIndex(u => u.email === currentUser.email);
   if (idx !== -1) {
     users[idx] = currentUser;
     saveUsers(users);
+  }
+
+  if (firebaseDb && firebaseAuth && firebaseAuth.currentUser && currentUser.uid) {
+    try {
+      await firebaseDb.collection('users').doc(firebaseAuth.currentUser.uid).set({
+        email: currentUser.email,
+        name: currentUser.name,
+        role: currentUser.role,
+        motto: currentUser.motto,
+        avatarColor: currentUser.avatarColor,
+        avatarImage: currentUser.avatarImage,
+        avatarEmoji: currentUser.avatarEmoji
+      }, { merge: true });
+    } catch (err) {
+      console.warn('Could not save profile:', err);
+    }
   }
 }
 
@@ -514,13 +639,16 @@ function setAvatarColor(hex) {
   showToast('Avatar color updated.');
 }
 
-function saveProfile(e) {
+async function saveProfile(e) {
   e.preventDefault();
   currentUser.name = document.getElementById('edit-profile-name').value.trim();
   currentUser.role = document.getElementById('edit-profile-role').value;
   currentUser.motto = document.getElementById('edit-profile-motto').value.trim();
 
-  persistCurrentUser();
+  await persistCurrentUser();
+  if (firebaseAuth && firebaseAuth.currentUser && firebaseAuth.currentUser.updateProfile) {
+    await firebaseAuth.currentUser.updateProfile({ displayName: currentUser.name });
+  }
   syncProfileUI();
   showToast('Profile saved!');
 }
@@ -1455,6 +1583,7 @@ function dismissActiveAlarm(markComplete) {
     }
   }
   activeAlarmTask = null;
+  activeAlarmTask = null;
   activeAlarmIsTimer = false;
   document.getElementById('alarm-overlay').classList.add('hidden');
 }
@@ -1511,7 +1640,7 @@ function renderHabits() {
   document.getElementById('habit-fraction').textContent = `${completedCount} of ${totalCount} habits complete`;
   document.getElementById('habit-overall-bar').style.width = `${pct}%`;
 
-  if (habits.length === 0) {
+  if ( habits.length === 0) {
     container.innerHTML = `<div class="p-8 text-center text-sm text-slate-400 bg-white dark:bg-slateDark-800 rounded-3xl border border-dashed border-slate-200 dark:border-slate-700">No habits yet. Tap "+ New Habit" to start tracking!</div>`;
     return;
   }
@@ -1742,7 +1871,7 @@ function renderNotes() {
                 ${n.pinned ? '<span class="text-xs" title="Pinned">📌</span>' : ''}
                 <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">${escapeHtml(n.title)}</h4>
               </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${escapeHtml(n.body)}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${escapeHtml(n.body)}</p>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
@@ -2190,7 +2319,7 @@ function updateOsNotificationStatusUI() {
   if (Notification.permission === 'granted') {
     statusEl.textContent = 'Enabled ✓ — System alerts will appear even in background tabs';
     btn.textContent = 'Enabled ✓';
-    btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200/70 dark:border-emerald-800/60 shrink-0';
+    btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200/70 dark:border-emerald-800/60';
   } else if (Notification.permission === 'denied') {
     statusEl.textContent = 'Blocked in browser settings. Enable notifications in site permissions.';
     btn.textContent = 'Blocked';
@@ -2486,4 +2615,12 @@ function applyAiGeneratedContent() {
     switchTab('notes');
     showToast('AI Study Note saved & pinned! ✨');
   }
+}
+
+async function quickDemoLogin() {
+  const demo = getUsers().find(u => u.email === 'alex@example.com') || getUsers()[0];
+  if (firebaseAuth && firebaseAuth.currentUser) {
+    await handleLogout();
+  }
+  await loginSuccess(demo);
 }
