@@ -28,15 +28,25 @@ let firebaseApp = null;
 let firebaseAuth = null;
 let firebaseDb = null;
 
-try {
-  if (window.firebase) {
-    firebaseApp = firebase.initializeApp(firebaseConfig);
+function ensureFirebaseInitialized() {
+  if (firebaseAuth && firebaseDb) return true;
+
+  try {
+    if (!window.firebase) return false;
+
+    firebaseApp = firebase.apps && firebase.apps.length
+      ? firebase.app()
+      : firebase.initializeApp(firebaseConfig);
     firebaseAuth = firebase.auth(firebaseApp);
     firebaseDb = firebase.firestore(firebaseApp);
+    return true;
+  } catch (err) {
+    console.warn('Firebase could not initialize:', err);
+    return false;
   }
-} catch (err) {
-  console.warn('Firebase could not initialize:', err);
 }
+
+ensureFirebaseInitialized();
 
 let activeAlarmTask = null;
 let activeAlarmIsTimer = false;
@@ -1527,6 +1537,7 @@ function startClockAndAlarmEngine() {
 
 function triggerTestAlarm() {
   const sample = appData.tasks.find(t => !t.completed) || {
+   
     id: 'demo_alarm',
     title: 'Review lecture notes',
     time: '08:30',
