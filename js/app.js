@@ -2442,7 +2442,7 @@ let lastAiGeneratedPayload = null;
 // Temporary school-project shared Gemini key.
 // Replace this placeholder with a restricted key only for demonstration.
 // WARNING: Any key placed here will be visible to users and in GitHub.
-const SHARED_GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY_HERE';
+const SHARED_GEMINI_API_KEY = 'AQ.Ab8RN6LC9QF-pz4MGbjjzvRZM3pT7pghMx5xfUhuf8BiTUDd3Q';
 
 function getConfiguredGeminiApiKey(appData) {
   if (SHARED_GEMINI_API_KEY && !SHARED_GEMINI_API_KEY.startsWith('YOUR_')) {
