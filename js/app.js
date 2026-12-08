@@ -2442,13 +2442,13 @@ let lastAiGeneratedPayload = null;
 // Temporary school-project shared Gemini key.
 // Replace this placeholder with a restricted key only for demonstration.
 // WARNING: Any key placed here will be visible to users and in GitHub.
-const SHARED_GEMINI_API_KEY = 'AQ.Ab8RN6IRWrOioptcqWUYQEfuxv-3yNEsfP21wFSDWUUvmXuiVw';
+const SHARED_GEMINI_API_KEY = 'AQ.Ab8RN6KPBtMUNUbsZVo7uuoL7kITU58UVJszEoorcgu9aPm7pg';
 
 function getConfiguredGeminiApiKey(appData) {
   if (SHARED_GEMINI_API_KEY && !SHARED_GEMINI_API_KEY.startsWith('YOUR_')) {
-    return SHARED_GEMINI_API_KEY.trim();
+    return SHARED_GEMINI_API_KEY;
   }
-  return appData && appData.preferences ? (appData.preferences.geminiApiKey || '').trim() : '';
+  return appData && appData.preferences ? appData.preferences.geminiApiKey : '';
 }
 
 function saveGeminiApiKey() {
@@ -2536,7 +2536,7 @@ async function runAiAssistantGeneration() {
       }
     }
   } catch (err) {
-    console.warn('Gemini Live API fallback triggered:', err);
+    // Fallback gracefully to deterministic smart planner
   }
 
   // Built-in Smart Local AI Breakdown Engine (works offline & without API keys)
@@ -2554,28 +2554,56 @@ async function callGeminiRestApi(apiKey, promptText, mode) {
     ? 'Return ONLY valid JSON: {"type":"tasks","items":[{"title":"...","time":"HH:MM","routine":"Morning|Afternoon|Evening","notes":"..."}]} with 3 to 4 actionable tasks.'
     : 'Return ONLY valid JSON: {"type":"note","title":"...","folder":"Study","body":"..."} with a concise structured study note.';
 
-  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey
-    },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: `${sysInstruction}\n\nUser goal: ${promptText}` }] }]
-    })
-  });
+  const modelNames = await getAvailableGeminiModels(apiKey);
 
-  if (!res.ok) {
-    const errBody = await res.text().catch(() => '');
-    console.warn(`Gemini API error (${res.status}):`, errBody);
-    return null;
+  for (const modelName of modelNames) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `${sysInstruction}\n\nUser goal: ${promptText}` }] }]
+        })
+      });
+      if (!res.ok) continue;
+
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const cleaned = rawText.replace(/```json|```/gi, '').trim();
+      const parsed = JSON.parse(cleaned);
+      if (parsed && parsed.type) return parsed;
+    } catch (err) {
+      // Try the next available model.
+    }
   }
 
-  const data = await res.json();
-  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const cleaned = rawText.replace(/```json|```/gi, '').trim();
-  const parsed = JSON.parse(cleaned);
-  return parsed && parsed.type ? parsed : null;
+  return null;
+}
+
+async function getAvailableGeminiModels(apiKey) {
+  // The live integration uses Gemini 3.5 Flash Lite exclusively.
+  try {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+      headers: { 'x-goog-api-key': apiKey }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const usable = (data.models || [])
+        .filter(model => (model.supportedGenerationMethods || []).includes('generateContent'))
+        .map(model => model.name);
+
+      if (usable.includes('models/gemini-3.5-flash-lite')) {
+        return ['models/gemini-3.5-flash-lite'];
+      }
+    }
+  } catch (err) {
+    // Still try the requested model directly below.
+  }
+
+  return ['models/gemini-3.5-flash-lite'];
 }
 
 function buildSmartHeuristicPlan(goal, mode) {
