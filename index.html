@@ -344,7 +344,6 @@
             <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white font-bold shadow-md shrink-0 transition-transform group-hover/logo:scale-105">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
             </div>
             <div class="sidebar-label truncate">
               <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white block leading-none">DayFlow</span>
@@ -476,7 +475,7 @@
               <button onclick="openTaskModal()" class="px-4 py-2.5 rounded-2xl bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs sm:text-sm shadow-sm transition">
                 + Quick Task
               </button>
-              <button onclick="switchTab('timer')" class="px-4 py-2.5 rounded-2xl bg-blue-800/50 hover:bg-blue-800/70 text-white border border-white/25 font-bold text-xs sm:text-sm transition">
+              <button onclick="switchTab('timer')" class="px-4 py-2.5 rounded-2xl bg-blue-800/50 hover:bg-blue-800 text-white border border-white/25 font-bold text-xs sm:text-sm transition">
                 ⏱️ Focus
               </button>
             </div>
@@ -1006,7 +1005,7 @@
               <div class="flex items-center justify-between">
                 <div>
                   <p class="font-semibold text-sm text-slate-900 dark:text-white">✨ Gemini AI Assistant Mode</p>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Works offline via Smart Local AI Planner, or add a Gemini API Key for live LLM responses</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Works offline via Smart Local AI Planner, or uses live Gemini API responses</p>
                 </div>
                 <span id="ai-mode-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-cyan-400 text-[11px] font-bold">Built-in Smart AI</span>
               </div>
@@ -1437,7 +1436,7 @@
           <span class="text-[11px] text-slate-400">Review before adding</span>
         </div>
         <div id="ai-result-preview" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
-        <button type="button" onclick="applyAiGeneratedContent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition">
+        <button type="button" onclick="applyAiGeneratedContent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/25 transition">
           ✓ Add All to My Workspace
         </button>
       </div>
